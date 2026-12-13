@@ -16,6 +16,7 @@ touched_loop=0
 touched_cell=0
 touched_lang=0
 touched_museum=0
+touched_tank=0
 
 check_file() {
   local f="$1"
@@ -66,6 +67,7 @@ while IFS= read -r -d '' entry; do
     cell-defense/*) touched_cell=1 ;;
     learn-lang/*) touched_lang=1 ;;
     internet-museum/*) touched_museum=1 ;;
+    tank-battle/*) touched_tank=1 ;;
   esac
 done < <(git status --porcelain --untracked-files=all -z)
 
@@ -91,6 +93,10 @@ fi
 
 if (( touched_museum )); then
   node internet-museum/test.js || status=1
+fi
+
+if (( touched_tank )); then
+  node tank-battle/test.js || status=1
 fi
 
 if [[ $status -eq 0 ]]; then
